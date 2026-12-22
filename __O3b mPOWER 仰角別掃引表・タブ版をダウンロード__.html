@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O3b mPOWER 干渉計算・仰角別掃引表 タブ版</title><style>
+:root{font-family:system-ui,'Noto Sans JP',sans-serif;color:#eaf5ff;background:#0a1526}*{box-sizing:border-box}body{margin:0;line-height:1.6}header{padding:28px max(20px,calc((100% - 1080px)/2));background:linear-gradient(110deg,#173556,#12645e)}h1{font-size:clamp(1.4rem,4vw,2.1rem);margin:4px 0}h2{font-size:1.14rem;margin:0 0 14px}p{margin:8px 0}main{max-width:1080px;margin:24px auto;padding:0 16px}.eyebrow{color:#94ffea;font-size:.8rem;letter-spacing:.12em}.notice{background:#3f3825;border:1px solid #a99254;padding:14px;border-radius:12px;margin-bottom:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:#14253c;border:1px solid #294866;border-radius:12px;padding:18px;margin-bottom:15px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:.88rem;color:#cddbea}input{display:block;width:100%;padding:10px;margin-top:5px;background:#0b1728;color:#fff;border:1px solid #65809a;border-radius:7px;font:inherit}input:focus,button:focus{outline:3px solid #70e4d8;outline-offset:2px}.wide{grid-column:span 2}.hint{font-size:.82rem;color:#bfd1e0}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}button{border:0;background:#57dec5;color:#062c34;padding:11px 16px;font-weight:700;border-radius:8px;cursor:pointer}button.secondary{background:#36506e;color:white}.hero{background:#113b4d;border-radius:11px;padding:15px;text-align:center}.measure{color:#7cf2dd;font-size:clamp(1.9rem,5vw,3rem);font-weight:800}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.metric{background:#0b1c2e;border-radius:9px;padding:11px}.metric strong{display:block;color:#d9fff5;font-size:clamp(1.2rem,2.5vw,1.7rem);overflow-wrap:anywhere}.metric span{font-size:.78rem;color:#c0d1e2}.status{padding:12px;margin-top:10px;background:#254b47;border-radius:8px}.warn{background:#64442d}.error{background:#70333b}code{color:#9eeadd}a{color:#7de7dd}ul,ol{padding-left:24px}.formula{overflow-wrap:anywhere}footer{padding:0 0 25px;color:#bac9d8;font-size:.8rem}@media(max-width:800px){.grid{grid-template-columns:1fr}}@media(max-width:420px){.fields,.metrics{grid-template-columns:1fr}.wide{grid-column:span 1}}
+
+/* Tab navigation / tracking table */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tabbtn{background:#2e4d6b;color:#eaf7ff;flex:1;min-width:150px}.tabbtn[aria-selected="true"]{background:#53ddc7;color:#06343b}.tabpane[hidden]{display:none!important}.scrolltable{max-width:100%;overflow-x:auto;border-radius:10px;border:1px solid #37536e}.sweeptable{border-collapse:collapse;width:100%;min-width:660px;font-variant-numeric:tabular-nums}.sweeptable th,.sweeptable td{padding:9px 12px;text-align:right;border-bottom:1px solid #34495f}.sweeptable th:first-child,.sweeptable td:first-child{text-align:left}.sweeptable thead{background:#223f57}.sweeptable tbody tr:nth-child(even){background:#102c40}.sweeptable .handover{background:#305457!important}.sumgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.sumgrid .metric strong{font-size:1.35rem}@media(max-width:570px){.sumgrid{grid-template-columns:1fr}}
+</style></head><body><header><div class="eyebrow">RF INTERFERENCE SCREENING / W OUTPUT</div><h1>O3b mPOWER 干渉離隔距離 試算ツール</h1><p>無線設備からの干渉を概算。<strong>結果の電力表示は W（ワット）</strong>です。</p></header><main><div class="tabs" role="tablist" aria-label="機能切替">
+<button type="button" class="tabbtn" role="tab" id="tab-calc" aria-controls="panel-calc" aria-selected="true" tabindex="0">干渉離隔距離</button>
+<button type="button" class="tabbtn" role="tab" id="tab-sweep" aria-controls="panel-sweep" aria-selected="false" tabindex="-1">追尾・ハンドオーバー掃引表</button>
+</div><div id="panel-calc" class="tabpane" role="tabpanel" aria-labelledby="tab-calc"><div class="notice"><strong>注意：</strong>初期値にはご使用中のHTMLの入力値を反映しています。ただし実機諸元として検証した値ではありません。結果は安全距離ではなく、自由空間伝搬による一次評価です。<br><strong>送信出力のみW（ワット）で入力</strong>します。許容干渉入力はdBm、結果欄の電力はWで表示します。</div><div class="grid"><div><section class="card"><h2>① O3b mPOWER 受信条件</h2><div class="fields"><label>受信中心周波数 [GHz]<input id="freq" type="number" step="any" value="26.9"></label><label>干渉源方向の受信利得 [dBi]<input id="rxGain" type="number" step="any" value="0"></label><label>許容干渉入力 [dBm]<input id="limit" type="number" step="any" value="-110"></label><label>保護マージン [dB]<input id="margin" type="number" step="any" value="10"></label></div><p class="hint">受信アンテナ利得は干渉源方向の値を入力してください。しきい値は機材仕様・帯域幅・保護基準に基づき設定します。</p></section><section class="card"><h2>② 近隣無線設備（干渉源）</h2><div class="fields"><label>干渉電波の周波数 [GHz]<input id="txFreq" type="number" step="any" value="8"></label><label>送信出力 [W]<input id="txPower" type="number" min="0" step="any" value="1000"></label><label>O3b方向への送信利得 [dBi]<input id="txGain" type="number" step="any" value="0"></label><label>受信帯域への抑圧量 [dB]<input id="suppression" type="number" step="any" value="0"></label><label>追加固定損失 [dB]<input id="loss" type="number" step="any" value="0"></label><label>比較する水平距離 [m]<input id="actual" type="number" step="any" value="100"></label></div><p class="hint">異なる周波数での不要発射・受信機ブロッキング評価では、適切な干渉帯域への抑圧量や受信特性を別途確認してください。</p><div class="actions"><button id="calc" type="button">離隔距離を計算</button><button id="reset" type="button" class="secondary">初期値に戻す</button><button id="print" type="button" class="secondary">印刷 / PDF保存</button></div></section></div><div><section class="card"><h2>③ 空中線の高低差・C/N条件</h2>
+<div class="fields"><label>O3b側アンテナ設置高さ [m]<input id="hRx" type="number" step="any" value="3"></label><label>干渉源アンテナ設置高さ [m]<input id="hTx" type="number" step="any" value="5"></label><label>干渉前のC/N [dB]<input id="cn" type="number" step="any" value="15"></label><label>必要最小C/(N+I) [dB]<input id="cnReq" type="number" step="any" value="12"></label><label>受信帯域内の雑音電力 N [dBm]<input id="noise" type="number" step="any" value="-110"></label><div class="wide"><label class="hint"><input id="useCn" type="checkbox" checked style="display:inline;width:auto;margin:0 8px 0 0;vertical-align:middle">C/N品質基準も離隔距離に反映する</label></div></div>
+<p class="hint">高さは<strong>同じ基準面からのアンテナ中心の高さ</strong>を入力。標高＋地上高を合わせた値にしてください。雑音電力NはC/Nと同じ受信帯域での値です。初期値はすべて説明用です。</p>
+</section><section class="card"><h2>④ O3b端末のビーム幅・到来方向</h2>
+<div class="fields"><label>O3b端末の3dBビーム幅 [度]<input id="beamWidth" type="number" step="any" min="0.01" value="1.0"></label><label>衛星方向の方位角 [度]（任意）<input id="satAz" type="number" step="any" placeholder="未設定"></label><label>衛星方向の仰角 [度]（任意）<input id="satEl" type="number" step="any" placeholder="未設定"></label><label>干渉源の方位角 [度]（任意）<input id="intAz" type="number" step="any" placeholder="未設定"></label></div>
+<p class="hint">方位角は北0°・東90°、仰角は水平0°。干渉源の仰角は高低差と水平距離から求めます。衛星方向の方位角・仰角・干渉源方位角がすべて入力された場合、主ビームとの角度差を判定します。</p>
+<div class="metrics"><div class="metric"><strong id="arrivalEl">--</strong><span>干渉波の到来仰角 [度]</span></div><div class="metric"><strong id="offAxis">--</strong><span>衛星方向との角度差 [度]</span></div></div><div id="beamStatus" class="status" aria-live="polite"></div>
+<p class="hint"><strong>注意：</strong>ビーム幅だけではサイドローブ利得を計算できません。必要離隔距離では従来どおり「干渉源方向の受信利得 [dBi]」を使用し、ビーム幅の情報は到来方向の確認に使います。</p>
+</section><section class="card"><h2>⑤ 離隔距離の計算結果</h2><div class="hero"><div class="hint">概算の必要水平離隔距離</div><div id="distance" class="measure" aria-live="polite">--</div><div class="hint">自由空間モデルで採用した干渉しきい値以下となる水平距離</div></div><div class="metrics"><div class="metric"><strong id="eirp">--</strong><span>干渉帯域内EIRP [W]</span></div><div class="metric"><strong id="threshold">--</strong><span>判定しきい値 [W]</span></div><div class="metric"><strong id="received">--</strong><span>指定距離の受信干渉電力 [W]</span></div><div class="metric"><strong id="fspl">--</strong><span>指定距離の自由空間損失 [dB]</span></div></div><div class="metrics"><div class="metric"><strong id="slant">--</strong><span>指定位置の空間距離 [m]</span></div><div class="metric"><strong id="heightDiff">--</strong><span>空中線高低差 [m]</span></div><div class="metric"><strong id="cnAfter">--</strong><span>指定位置のC/(N+I) [dB]</span></div><div class="metric"><strong id="cnLimit">--</strong><span>C/N基準による許容干渉電力 [W]</span></div></div><div id="status" class="status" aria-live="polite"></div><div class="hint" id="details"></div></section><section class="card"><h2>計算式</h2><ol class="formula"><li><code>EIRP(dBm) = 10log10(送信出力[W] × 1000) + 送信利得 − 抑圧量</code></li><li><code>しきい値(dBm) = 許容干渉入力[dBm] − マージン</code></li><li><code>実距離 d = √(水平距離² + 高低差²)、FSPL = 32.45 + 20log10(fMHz) + 20log10(dkm)</code></li><li><code>受信電力(dBm) = EIRP + 受信利得 − FSPL − 追加損失</code></li><li><code>電力[W] = 10^((電力[dBm] − 30)/10)</code></li></ol><p class="hint">C/(N+I) = C/N ÷ (1 + I/N)（線形比）、許容I = N × (10^((C/N - 最低C/(N+I))/10) - 1)。有効にすると従来の干渉しきい値とC/N基準の厳しい方を採用します。</p><p class="hint">dBは電力比・損失の単位なので、そのまま表示します。</p></section></div></div><section class="card"><h2>⑥ 3次相互変調（IM3）周波数の確認</h2><p class="hint">2つの妨害波から <code>2f1−f2</code>、<code>2f2−f1</code> を計算します。IM3の発生電力や離隔距離は計算しません。</p><div class="fields"><label>干渉波 f1 [GHz]<input id="f1" type="number" step="any" value="18.5"></label><label>干渉波 f2 [GHz]<input id="f2" type="number" step="any" value="19.5"></label><label>受信帯域 下限 [GHz]<input id="low" type="number" step="any" value="17.7"></label><label>受信帯域 上限 [GHz]<input id="high" type="number" step="any" value="20.2"></label></div><div class="actions"><button id="imCalc" type="button">IM3を確認</button></div><div id="imResult" class="status" aria-live="polite"></div></section><section class="card"><h2>根拠・利用上の注意</h2><ul><li>O3b mPOWERの公開資料では地球局の受信17.7〜20.2 GHz、送信27.5〜30 GHzを示しています。</li><li>アンテナ指向性、近傍界、地形、反射、各種遮蔽、複数波、受信ブロッキングの非線形影響は未評価です。</li><li>初期入力値を実機の諸元・運用条件に置き換えてから検討してください。</li></ul><p class="hint">参考：<a href="https://www.soumu.go.jp/main_content/001103433.pdf">総務省 O3b mPOWER周波数共用資料</a> / <a href="https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-2-199408-I!!PDF-E.pdf">ITU-R P.525</a> / <a href="https://www.itu.int/dms_pubrec/itu-r/rec/sm/R-REC-SM.1134-1-200702-I!!MSW-E.docx">ITU-R SM.1134</a></p></section></div><div id="panel-sweep" class="tabpane" role="tabpanel" aria-labelledby="tab-sweep" hidden>
+<section class="card"><h2>運用仰角別・総掃引角度一覧</h2>
+<p class="hint">縦方向に運用仰角を<strong>5°から90°まで5°間隔</strong>で並べ、ハンドオーバー前後に掃引する角度を比較します。</p>
+<div class="fields">
+<label>ハンドオーバー基準時刻<input id="hoTime" type="time" value="12:00"></label>
+<label>基準時刻より前 [分]<input id="beforeMinutes" type="number" step="any" value="20"></label>
+<label>基準時刻より後 [分]<input id="afterMinutes" type="number" step="any" value="20"></label>
+<label>アンテナの方位角方向の想定角速度 [°/分]<input id="azRate" type="number" step="any" value="0.5"></label>
+</div>
+<p class="hint"><strong>計算上の仮定：</strong>各行の運用仰角は一定とし、方位だけが指定角速度で変わるモデルです。運用仰角やハンドオーバー時刻から実際の追尾角速度を推定するものではありません。角速度0.5°/分、前後20分、12:00は説明用仮値です。</p>
+<div class="actions"><button id="calculateSweep" type="button">仰角別に計算</button><button id="resetSweep" class="secondary" type="button">例に戻す</button><button id="printSweep" class="secondary" type="button">印刷 / PDF保存</button></div>
+<div class="sumgrid">
+<div class="metric"><strong id="totalSweep">--</strong><span>方位角の総変化量 [°]</span></div>
+<div class="metric"><strong id="totalBeamSweep">--</strong><span>5°運用時：ビーム込み掃引角度 [°]</span></div>
+<div class="metric"><strong id="minMaxEl">5° ～ 90°</strong><span>運用仰角一覧の範囲</span></div>
+</div>
+<div id="sweepMessage" class="status" aria-live="polite"></div>
+<div class="scrolltable"><table class="sweeptable"><thead><tr><th>運用仰角 [°]</th><th>方位角変化 [°]</th><th>中心線の掃引角度 [°]</th><th>ビーム幅込の掃引角度 [°]</th><th>ビーム仰角範囲 [°]</th></tr></thead><tbody id="sweepRows"></tbody></table></div>
+<p class="hint">中心線の掃引角度は一定仰角で方位を掃引する<strong>球面上の角距離の積算</strong>です（各5°行の仮想追尾経路）。ビーム込みは中心線の角距離に3dBビーム幅（現在1.0°）を足した簡易値で、照射領域の厳密な形や立体角を示すものではありません。仰角90°で方位角が変わっても中心指向方向は変わりません。</p>
+</section></div>
+<footer>O3b mPOWER 干渉離隔距離 試算ツール / ビーム幅追加版 / オフラインで計算できます</footer></main><script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const defaults={freq:26.9,rxGain:0,limit:-110,margin:10,txFreq:8,txPower:1000,txGain:0,suppression:0,loss:0,actual:100,hRx:3,hTx:5,cn:15,cnReq:12,noise:-110,beamWidth:1.0,f1:18.5,f2:19.5,low:17.7,high:20.2};
+const fmt=x=>Number.isFinite(x)?x.toLocaleString('ja-JP',{maximumFractionDigits:2}):'--';
+const watts=d=>10**((d-30)/10),dbm=w=>10*Math.log10(w)+30;
+const fmtW=d=>{let w=watts(d);return w<.0001||w>=1e6?w.toExponential(3):w.toLocaleString('ja-JP',{maximumSignificantDigits:5})};
+function num(id,min,max){let e=$(id),txt=e.value.trim(),n=Number(txt);if(!txt||!Number.isFinite(n)||n<min||n>max)throw Error(e.parentElement.textContent.trim()+' は適切な数値を入力してください。');return n}
+function calc(){try{
+ num('freq',.001,1000);const f=num('txFreq',.001,1000),pt=dbm(num('txPower',1e-30,1e15)),gt=num('txGain',-100,100),gr=num('rxGain',-100,100),lim=num('limit',-250,100),margin=num('margin',0,100),supp=num('suppression',0,250),loss=num('loss',0,200),horizontal=num('actual',0,1e8);
+ const height=num('hTx',-10000,1e6)-num('hRx',-10000,1e6), slant=Math.hypot(horizontal,height);
+ const beamWidth=num('beamWidth',0.01,180);
+ const arrival=horizontal===0?(height>0?90:height<0?-90:0):Math.atan2(height,horizontal)*180/Math.PI;
+ $('arrivalEl').textContent=fmt(arrival);
+ const tryOptional=(k,min,max)=>{let t=$(k).value.trim();if(t==='')return null;let v=Number(t);if(!Number.isFinite(v)||v<min||v>max)throw Error(k+' の入力値が範囲外です。');return v;};
+ let satAz=tryOptional('satAz',0,360),satEl=tryOptional('satEl',0,90),intAz=tryOptional('intAz',0,360);
+ if(satAz!==null&&satEl!==null&&intAz!==null&&slant>0){
+  const rad=Math.PI/180;
+  const c=Math.sin(satEl*rad)*Math.sin(arrival*rad)+Math.cos(satEl*rad)*Math.cos(arrival*rad)*Math.cos((satAz-intAz)*rad);
+  const delta=Math.acos(Math.max(-1,Math.min(1,c)))/rad;
+  $('offAxis').textContent=fmt(delta);
+  $('beamStatus').className='status'+(delta<=beamWidth/2?' warn':'');
+  $('beamStatus').textContent=delta<=beamWidth/2?'干渉源方向は3dB主ビーム幅の内側です（角度による概略判定）。':'干渉源方向は3dB主ビーム幅の外側です。ただしサイドローブ受信は起こり得ます。';
+ }else{$('offAxis').textContent='--';$('beamStatus').className='status';$('beamStatus').textContent='方位角・仰角が未設定のため、ビームの角度差は未判定です。';}
+
+ const cn=num('cn',-100,100),req=num('cnReq',-100,100),nDbm=num('noise',-250,50),useCn=$('useCn').checked;
+ let qualityLimit=Number.NaN,qualityText='未設定';
+ if(cn>req){let ratio=10**((cn-req)/10)-1;qualityLimit=nDbm+10*Math.log10(ratio);qualityText=fmtW(qualityLimit)}
+ else if(useCn) throw Error('現在のC/Nは必要最小C/(N+I)以下です。干渉追加前に品質余裕がありません。数値を確認するかC/N基準を解除してください。');
+ let origThreshold=lim-margin,threshold=useCn?Math.min(origThreshold,qualityLimit):origThreshold;
+ let eirp=pt+gt-supp,constant=32.45+20*Math.log10(f*1000),requiredLoss=eirp+gr-loss-threshold;
+ let dRequired=1000*10**((requiredLoss-constant)/20),hRequired=Math.sqrt(Math.max(0,dRequired*dRequired-height*height));
+ let fspl=slant===0?Number.NEGATIVE_INFINITY:constant+20*Math.log10(slant/1000),rx=slant===0?Number.POSITIVE_INFINITY:eirp+gr-fspl-loss;
+ let cnAfter=10*Math.log10(1/(10**(-cn/10)*(1+10**((rx-nDbm)/10))));
+ $('distance').textContent=hRequired<.001?'< 0.001 m':hRequired>=1e6?fmt(hRequired/1000)+' km':fmt(hRequired)+' m';
+ $('eirp').textContent=fmtW(eirp);$('threshold').textContent=fmtW(threshold);$('received').textContent=Number.isFinite(rx)?fmtW(rx):'算出不可';$('fspl').textContent=Number.isFinite(fspl)?fmt(fspl):'算出不可';
+ $('slant').textContent=fmt(slant);$('heightDiff').textContent=fmt(height);$('cnAfter').textContent=Number.isFinite(cnAfter)?fmt(cnAfter):'--';$('cnLimit').textContent=qualityText;
+ let pass=rx<=threshold;$('status').className='status'+(pass?'':' warn');$('status').textContent=pass?'このモデルでは指定水平距離で干渉基準を満たします。':'このモデルでは指定水平距離で干渉基準を超えます。';
+ $('details').textContent='採用基準：'+(useCn?'許容干渉入力とC/N品質基準の厳しい方':'従来の許容干渉入力のみ')+'。空間必要離隔距離 '+fmt(dRequired)+' m、指定水平距離 '+fmt(horizontal)+' m。干渉波方向のアンテナ利得は入力値で固定されています。';
+ }catch(e){['distance','eirp','threshold','received','fspl','slant','heightDiff','cnAfter','cnLimit','arrivalEl','offAxis'].forEach(k=>$(k).textContent='--');$('status').className='status error';$('status').textContent=e.message;$('details').textContent='';$('beamStatus').textContent='角度判定不可';}}
+function im(){try{let f1=num('f1',.001,1000),f2=num('f2',.001,1000),lo=num('low',.001,1000),hi=num('high',.001,1000);if(lo>=hi)throw Error('帯域下限は上限より小さくしてください。');let list=[[2*f1-f2,'2f1−f2'],[2*f2-f1,'2f2−f1']];let any=list.some(([v])=>v>=lo&&v<=hi);$('imResult').className='status'+(any?' warn':'');$('imResult').textContent=list.map(([v,k])=>k+' = '+fmt(v)+' GHz → '+(v>=lo&&v<=hi?'帯域内':'帯域外')).join(' ／ ')+'。IM3の実電力は未評価です。';}catch(e){$('imResult').className='status error';$('imResult').textContent=e.message;}}
+$('calc').addEventListener('click',calc);$('imCalc').addEventListener('click',im);$('reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('useCn').checked=true;['satAz','satEl','intAz'].forEach(k=>$(k).value='');calc();im();});$('print').addEventListener('click',()=>window.print());
+Object.keys(defaults).forEach(k=>$(k).addEventListener('change',()=>['f1','f2','low','high'].includes(k)?im():calc()));$('useCn').addEventListener('change',calc);['satAz','satEl','intAz'].forEach(k=>$(k).addEventListener('change',calc));calc();im();// Populate handover sweep table using a user-supplied constant-rate pointing model.
+const sweepDefaults={hoTime:'12:00',beforeMinutes:'20',afterMinutes:'20',azRate:'0.5'};
+const swNum=(id,min,max)=>{const t=$(id).value.trim(),v=Number(t);if(!t||!Number.isFinite(v)||v<min||v>max)throw Error(id+' の数値が範囲外です。');return v;};
+function calculateSweep(){try{
+ const time=$('hoTime').value;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))throw Error('ハンドオーバー基準時刻を入力してください。');
+ const before=swNum('beforeMinutes',0,1440),after=swNum('afterMinutes',0,1440),rate=swNum('azRate',-15,15),beam=swNum('beamWidth',.01,180);
+ const timeSpan=before+after,azimuthDelta=Math.abs(rate)*timeSpan,rad=Math.PI/180;
+ const rows=[];for(let elevation=5;elevation<=90;elevation+=5){
+   // For a fixed elevation, incremental angular displacement on the sphere is cos(elevation) * d(azimuth).
+   const center=Math.cos(elevation*rad)*azimuthDelta;
+   const widthCenter=Math.min(360,center+beam);
+   const low=Math.max(0,elevation-beam/2),high=Math.min(90,elevation+beam/2);
+   rows.push([elevation,azimuthDelta,center,widthCenter,low,high]);
+ }
+ $('totalSweep').textContent=fmt(azimuthDelta);$('totalBeamSweep').textContent=fmt(rows[0][3]);$('minMaxEl').textContent='5° ～ 90°';
+ const body=$('sweepRows');body.replaceChildren();for(const [el,az,center,full,low,high] of rows){let tr=document.createElement('tr');for(const value of [fmt(el),fmt(az),fmt(center),fmt(full),fmt(low)+' ～ '+fmt(high)]){const td=document.createElement('td');td.textContent=value;tr.appendChild(td);}body.appendChild(tr);}
+ $('sweepMessage').className='status';$('sweepMessage').textContent=`全${rows.length}行。${time}を基準に前${fmt(before)}分・後${fmt(after)}分、計${fmt(timeSpan)}分の仮想掃引です。3dBビーム幅${fmt(beam)}°。`;
+}catch(e){['totalSweep','totalBeamSweep'].forEach(k=>$(k).textContent='--');$('sweepRows').replaceChildren();$('sweepMessage').className='status error';$('sweepMessage').textContent=e.message;}}
+$('calculateSweep').addEventListener('click',calculateSweep);
+$('resetSweep').addEventListener('click',()=>{for(const [id,v] of Object.entries(sweepDefaults))$(id).value=v;calculateSweep();});
+$('printSweep').addEventListener('click',()=>window.print());
+const tabs=[$('tab-calc'),$('tab-sweep')],panes=[$('panel-calc'),$('panel-sweep')];
+function switchTab(i){tabs.forEach((t,k)=>{const selected=k===i;t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;panes[k].hidden=!selected;});}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>switchTab(i));t.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const target=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;switchTab(target);tabs[target].focus();}});});
+$('beamWidth').addEventListener('change',calculateSweep);
+calculateSweep();
+})();
+</script></body></html>
